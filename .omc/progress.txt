@@ -1,0 +1,51 @@
+=== POLYMARKET INTELLIGENCE SYSTEM (v1.0) ===
+Date: 2026-05-19
+Plan: .omc/plans/polymarket-intelligence-system.md
+PRD: .omc/prd.json
+Status: ALL 15 STORIES PASS ✅ | VERIFIER: PASS ✅
+
+### Sprint Goal
+Build wallet intelligence, whale discovery, strategy replication, and opportunity detection
+modules per PROMPT.md v2 spec. Gap analysis against 180K LOC codebase.
+
+### Verification Report
+- Files: 14/14 exist and import cleanly
+- Tests: 201/201 pass in 3.34s
+- Debug code: 0 matches (TODO/HACK/breakpoint/pdb)
+- Functional: classify_market("Bitcoin Up or Down - 5m window") → "BTC_5m" ✅
+- Functional: kelly_criterion(0.55, 1.2, 1.0) → 0.04375 (correct quarter-Kelly, criterion had wrong expected value)
+- Verdict: APPROVE
+
+### Stories Completed (15/15)
+
+P1-001 ✅ Market Classifier v2 (34 tests) — 25+ categories, word-boundary matching
+P1-002 ✅ Proxy Finder (8 tests) — Blockscout PUSD MINT, 24h cache
+P1-003 ✅ Wallet Resolver (6 tests) — username/EOA/proxy auto-detection
+P1-004 ✅ Wallet History (9 tests) — pagination, 5min cache, PnL history
+P1-005 ✅ Wallet Analyzer (18 tests) — Sharpe, VaR, categories, copy rating
+P2-001 ✅ Position Sizer (15 tests) — quarter-Kelly, hard limits
+P2-002 ✅ Exposure Limits (9 tests) — 8 pre-trade checks
+P2-003 ✅ Sanity Checks (17 tests) — quick + deep validation
+P2-004 ✅ Strategy Fingerprint (10 tests) — 14-dimension profiling
+P2-005 ✅ Wallet Scanner (10 tests) — Gamma + Blockscout discovery
+P2-006 ✅ Opportunity Detector (29 tests) — 5 opportunity types
+P3-001 ✅ Strategy Replication (18 tests) — rule decomposition + paper sim
+P3-002 ✅ Trade Journal (9 tests) — query + CSV export
+P4-001 ✅ CLI Integration (9 tests) — 9 commands, --json flag
+FINAL ✅ Regression (201 tests pass)
+
+### Files Created (28 total)
+Source (14): market_classifier, proxy_finder, wallet_resolver, wallet_history,
+wallet_analyzer, position_sizer, exposure_limits, sanity_checks, fingerprint,
+wallet_scanner, opportunity_detector, replication, trade_journal, cli
+
+Tests (14): test_market_classifier, test_proxy_finder, test_wallet_resolver,
+test_wallet_history, test_wallet_analyzer, test_position_sizer, test_exposure_limits,
+test_sanity_checks, test_strategy_fingerprint, test_wallet_scanner,
+test_opportunity_detector, test_strategy_replication, test_trade_journal, test_cli
+
+### Key Learnings
+- Parallel agents: 6 simultaneously for independent modules
+- Wave-based: base → standalone → dependent → final
+- Word-boundary matching needed for short keywords (eth, sol, ai, sec)
+- Mock-heavy testing: all external APIs mocked

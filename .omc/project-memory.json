@@ -1,0 +1,406 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1780517716729,
+  "projectRoot": "/home/openclaw/projects/1ai-poly-trader",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Python",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "requirements.txt"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "pip",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "scripts",
+      "tests"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "alembic": {
+      "path": "alembic",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1780517716697,
+      "keyFiles": [
+        "AGENTS.md",
+        "README",
+        "env.py",
+        "script.py.mako"
+      ]
+    },
+    "backend": {
+      "path": "backend",
+      "purpose": null,
+      "fileCount": 11,
+      "lastAccessed": 1780517716710,
+      "keyFiles": [
+        "AGENTS.md",
+        "__init__.py",
+        "__main__.py",
+        "alembic.ini",
+        "cli.py"
+      ]
+    },
+    "data": {
+      "path": "data",
+      "purpose": "Data files",
+      "fileCount": 1,
+      "lastAccessed": 1780517716712,
+      "keyFiles": [
+        "crypto_oracle_performance.db"
+      ]
+    },
+    "deploy": {
+      "path": "deploy",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1780517716713,
+      "keyFiles": [
+        "polyedge-monitor.service"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 37,
+      "lastAccessed": 1780517716714,
+      "keyFiles": [
+        "AGENTS.md",
+        "ANOMALY_REPORT.md",
+        "CHANGELOG.md",
+        "CRITICAL_FIX_PLAN.md",
+        "DEPLOYMENT.md"
+      ]
+    },
+    "frontend": {
+      "path": "frontend",
+      "purpose": null,
+      "fileCount": 18,
+      "lastAccessed": 1780517716715,
+      "keyFiles": [
+        "AGENTS.md",
+        "Dockerfile",
+        "index.html",
+        "nginx.conf",
+        "package-lock.json"
+      ]
+    },
+    "logs": {
+      "path": "logs",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1780517716716,
+      "keyFiles": []
+    },
+    "migrations": {
+      "path": "migrations",
+      "purpose": "Database migrations",
+      "fileCount": 4,
+      "lastAccessed": 1780517716717,
+      "keyFiles": [
+        "AGENTS.md",
+        "README",
+        "env.py",
+        "script.py.mako"
+      ]
+    },
+    "polyedge-docs": {
+      "path": "polyedge-docs",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1780517716718,
+      "keyFiles": [
+        "README.md",
+        "docusaurus.config.ts",
+        "package-lock.json",
+        "package.json",
+        "sidebars.ts"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 70,
+      "lastAccessed": 1780517716720,
+      "keyFiles": [
+        "48h_trial_gate.py",
+        "AGENTS.md",
+        "FIXES_APPLIED.py",
+        "README_ENGINE.md",
+        "analyze_live_vs_paper.py"
+      ]
+    },
+    "secrets": {
+      "path": "secrets",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1780517716721,
+      "keyFiles": [
+        "kalshi_private_key.pem"
+      ]
+    },
+    "state": {
+      "path": "state",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1780517716721,
+      "keyFiles": [
+        "cancel-signal-state.json"
+      ]
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 43,
+      "lastAccessed": 1780517716722,
+      "keyFiles": [
+        "AGENTS.md",
+        "SHUTDOWN_TEST_RESULTS.md",
+        "TASK_32_COMPLETION.md",
+        "__init__.py",
+        "conftest.py"
+      ]
+    },
+    "venv": {
+      "path": "venv",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1780517716723,
+      "keyFiles": [
+        "pyvenv.cfg"
+      ]
+    },
+    "walkthrough": {
+      "path": "walkthrough",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1780517716724,
+      "keyFiles": []
+    },
+    "frontend/dist": {
+      "path": "frontend/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 9,
+      "lastAccessed": 1780517716725,
+      "keyFiles": [
+        "AGENTS.md",
+        "favicon.svg",
+        "icon-192.png"
+      ]
+    },
+    "polyedge-docs/build": {
+      "path": "polyedge-docs/build",
+      "purpose": "Build output",
+      "fileCount": 5,
+      "lastAccessed": 1780517716726,
+      "keyFiles": [
+        "404.html",
+        "index.html",
+        "intro.html"
+      ]
+    },
+    "polyedge-docs/docs": {
+      "path": "polyedge-docs/docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1780517716726,
+      "keyFiles": [
+        "intro.md"
+      ]
+    },
+    "polyedge-docs/node_modules": {
+      "path": "polyedge-docs/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 1,
+      "lastAccessed": 1780517716728,
+      "keyFiles": []
+    },
+    "tests/fixtures": {
+      "path": "tests/fixtures",
+      "purpose": "Test fixtures",
+      "fileCount": 5,
+      "lastAccessed": 1780517716729,
+      "keyFiles": [
+        "AGENTS.md",
+        "sample_activity.json",
+        "sample_audit.json"
+      ]
+    },
+    "venv/bin": {
+      "path": "venv/bin",
+      "purpose": "Executable scripts",
+      "fileCount": 29,
+      "lastAccessed": 1780517716729,
+      "keyFiles": [
+        "Activate.ps1",
+        "activate",
+        "activate.csh"
+      ]
+    },
+    "venv/lib": {
+      "path": "venv/lib",
+      "purpose": "Library code",
+      "fileCount": 0,
+      "lastAccessed": 1780517716729,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/core/agi_promotion_pipeline.py",
+      "accessCount": 13,
+      "lastAccessed": 1780597075303,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/core/profitability_gates.py",
+      "accessCount": 10,
+      "lastAccessed": 1780597008654,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/tests/test_agi_promotion_pipeline.py",
+      "accessCount": 7,
+      "lastAccessed": 1780597175456,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 4,
+      "lastAccessed": 1780596773216,
+      "type": "directory"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41",
+      "accessCount": 3,
+      "lastAccessed": 1780595315506,
+      "type": "directory"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/models/database.py",
+      "accessCount": 3,
+      "lastAccessed": 1780595580195,
+      "type": "directory"
+    },
+    {
+      "path": "backend/core/paper_pnl_audit.py",
+      "accessCount": 3,
+      "lastAccessed": 1780596770161,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/core/experiment_runner.py",
+      "accessCount": 2,
+      "lastAccessed": 1780596753385,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_profitability_gates.py",
+      "accessCount": 2,
+      "lastAccessed": 1780596781444,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/tests",
+      "accessCount": 2,
+      "lastAccessed": 1780596912765,
+      "type": "directory"
+    },
+    {
+      "path": ".omo/plans/profitability-foundation.md",
+      "accessCount": 1,
+      "lastAccessed": 1780585332287,
+      "type": "file"
+    },
+    {
+      "path": "backend/core/paper_slippage.py",
+      "accessCount": 1,
+      "lastAccessed": 1780586343322,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_paper_slippage.py",
+      "accessCount": 1,
+      "lastAccessed": 1780586343365,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_paper_pnl_audit.py",
+      "accessCount": 1,
+      "lastAccessed": 1780586594874,
+      "type": "file"
+    },
+    {
+      "path": "backend/scripts/audit_paper_pnl.py",
+      "accessCount": 1,
+      "lastAccessed": 1780586594957,
+      "type": "file"
+    },
+    {
+      "path": "backend/core/profitability_gates.py",
+      "accessCount": 1,
+      "lastAccessed": 1780590439530,
+      "type": "file"
+    },
+    {
+      "path": "backend/core/agi_promotion_pipeline.py",
+      "accessCount": 1,
+      "lastAccessed": 1780590439578,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/models",
+      "accessCount": 1,
+      "lastAccessed": 1780594966594,
+      "type": "directory"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/models/kg_models.py",
+      "accessCount": 1,
+      "lastAccessed": 1780595339021,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/tests/conftest.py",
+      "accessCount": 1,
+      "lastAccessed": 1780596770540,
+      "type": "file"
+    },
+    {
+      "path": ".claude/worktrees/agent-ac1caf41/backend/tests/test_profitability_gates.py",
+      "accessCount": 1,
+      "lastAccessed": 1780597131536,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
