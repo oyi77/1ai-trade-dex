@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #e5e5e5;
+  --card: #0a0a0a;
+  --card-hover: #111111;
+  --border: #1a1a1a;
+  --border-light: #262626;
+  --accent: #ffffff;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --success: #16a34a;
+  --muted: #525252;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #262626 #0a0a0a;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* JetBrains Mono for all numeric/data content */
+.font-mono,
+.tabular-nums,
+[class*="tabular-nums"] {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* Card styles */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.card-hover:hover {
+  background: var(--card-hover);
+  border-color: var(--border-light);
+}
+
+/* Animated card border */
+.card-glow {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), transparent 40%, transparent 60%, rgba(6, 182, 212, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glow effects */
+.glow-green {
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+.glow-red {
+  text-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+.glow-amber {
+  text-shadow: 0 0 8px rgba(217, 119, 6, 0.4);
+}
+
+/* Badge styles */
+.badge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-critical { background: rgba(220, 38, 38, 0.15); color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.3); }
+.badge-high { background: rgba(217, 119, 6, 0.15); color: #d97706; border: 1px solid rgba(217, 119, 6, 0.3); }
+.badge-medium { background: rgba(161, 161, 170, 0.15); color: #a1a1aa; border: 1px solid rgba(161, 161, 170, 0.3); }
+.badge-low { background: rgba(82, 82, 91, 0.15); color: #71717a; border: 1px solid rgba(82, 82, 91, 0.3); }
+.badge-success { background: rgba(22, 163, 74, 0.15); color: #22c55e; border: 1px solid rgba(22, 163, 74, 0.3); }
+.badge-info { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Stat value styling */
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Monospace font for data */
+.mono {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.8125rem;
+}
+
+/* Table styles */
+table {
+  border-collapse: collapse;
+}
+
+th {
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* Button styles */
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.btn:hover {
+  background: var(--card-hover);
+  border-color: var(--border-light);
+}
+
+.btn-primary {
+  background: #171717;
+  border-color: #262626;
+}
+
+.btn-primary:hover {
+  background: #262626;
+  border-color: #333333;
+}
+
+/* Terminal/Log styles */
+.terminal {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.terminal-line {
+  padding: 0.125rem 0;
+}
+
+.terminal-line::before {
+  content: '>';
+  color: #525252;
+  margin-right: 0.5rem;
+}
+
+.terminal-timestamp { color: #525252; }
+.terminal-success { color: #22c55e; }
+.terminal-error { color: #dc2626; }
+.terminal-warning { color: #d97706; }
+.terminal-info { color: #3b82f6; }
+
+/* Gauge styles */
+.gauge-ring {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.gauge-bg {
+  stroke: #1a1a1a;
+}
+
+.gauge-meter {
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+/* Horizontal meter bar */
+.meter-bar {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* Edge strength bar */
+.edge-bar {
+  height: 3px;
+  background: #1a1a1a;
+  border-radius: 1.5px;
+  overflow: hidden;
+  min-width: 40px;
+}
+
+.edge-fill {
+  height: 100%;
+  border-radius: 1.5px;
+  transition: width 0.3s ease;
+}
+
+/* Live indicator */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Globe container */
+.globe-container {
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+.globe-container canvas {
+  outline: none !important;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 2px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+/* Input styles */
+input:focus, button:focus {
+  outline: none;
+}
+
+input {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  color: #e5e5e5;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+input::placeholder {
+  color: #525252;
+}
+
+input:focus {
+  border-color: #262626;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.06), transparent);
+  animation: scan 3s linear infinite;
+}
+
+/* Globe city markers */
+.city-marker {
+  position: relative;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: marker-pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 6px currentColor;
+}
+
+@keyframes marker-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.marker-label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.marker-name {
+  font-size: 9px;
+  font-weight: 500;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.marker-temp {
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.marker-edge {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Platform badges inline */
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  border: 1px solid;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Select dropdown styles */
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: #0a0a0a;
+  color: #e5e5e5;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Refresh countdown bar */
+.refresh-bar {
+  height: 2px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.refresh-fill {
+  height: 100%;
+  background: #22c55e;
+  transition: width 1s linear;
+}
