@@ -139,7 +139,7 @@ def _set_sqlite_busy_timeout(connection_or_session, timeout_ms: int) -> None:
 
 # Side-effect model imports — these register tables with Base.metadata
 try:
-    import backend.core.risk.risk_profiles  # noqa: F401
+#     import backend.core.risk.risk_profiles  # noqa: F401  # DEPRECATED - causes circular import
     import backend.models.historical_data  # noqa: F401
     import backend.models.kg_models  # noqa: F401
     import backend.models.outcome_tables  # noqa: F401

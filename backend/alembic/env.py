@@ -9,7 +9,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-from backend.models.database import Base
+# Import Base directly from engine to avoid circular import via database.py
+from backend.models.engine import Base
 from backend.config import settings
 
 config = context.config

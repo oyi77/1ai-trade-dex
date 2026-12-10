@@ -4,9 +4,17 @@ module.exports = {
       name: 'polyedge-api',
       script: '.venv/bin/python',
       args: '-m uvicorn backend.api.main:app --host 0.0.0.0 --port 8100',
-      cwd: '/home/openclaw/projects/1ai-trade-dex',
+      cwd: '/mnt/data/openclaw/projects/1ai-trade-dex',
       env: {
-        ADMIN_API_KEY: '24c8bfd739504a528e1d24177c8e967a',
+        DATABASE_URL: 'postgresql://openclaw@127.0.0.1:5432/trade_dex',
+        TRADING_MODE: 'paper',
+        RISK_PROFILE: 'conservative',
+        WEATHER_ENABLED: 'false',
+        PYTHONDONTWRITEBYTECODE: '1',
+        PORT: '8100',
+        LOG_LEVEL: 'INFO',
+        // Paper-trading default only; set ADMIN_API_KEY in the environment for live.
+        ADMIN_API_KEY: process.env.ADMIN_API_KEY || 'devapikey123',
         LLM_DEFAULT_PROVIDER: 'groq',
         LLM_DEBATE_PROVIDER: 'groq',
         LLM_JUDGE_PROVIDER: 'groq',
@@ -20,7 +28,6 @@ module.exports = {
         MAX_POSITION_FRACTION: '0.05',
         MAX_STRATEGY_DRAWDOWN_PCT: '0.20',
         MAX_CORRELATED_EXPOSURE_PCT: '0.50',
-        RISK_PROFILE: 'conservative',
       },
       autorestart: true,
       max_restarts: 10,
@@ -30,9 +37,10 @@ module.exports = {
       name: 'polyedge-orchestrator',
       script: '.venv/bin/python',
       args: '-m backend.core.orchestrator',
-      cwd: '/home/openclaw/projects/1ai-trade-dex',
+      cwd: '/mnt/data/openclaw/projects/1ai-trade-dex',
       env: {
-        TRADING_MODE: 'paper',  // START IN PAPER — switch to live only after verification
+        DATABASE_URL: 'postgresql://openclaw@127.0.0.1:5432/trade_dex',
+        TRADING_MODE: 'paper',
         RISK_PROFILE: 'conservative',
         WEATHER_ENABLED: 'false',
         PYTHONDONTWRITEBYTECODE: '1'
@@ -45,23 +53,10 @@ module.exports = {
       name: 'polyedge-frontend',
       script: '/home/openclaw/projects/1ai-trade-dex/frontend/node_modules/.bin/vite',
       args: '--host',
-      cwd: '/home/openclaw/projects/1ai-trade-dex/frontend',
+      cwd: '/mnt/data/openclaw/projects/1ai-trade-dex/frontend',
       autorestart: true,
       max_restarts: 10,
       restart_delay: 3000,
-    },
-    {
-      name: 'mirofish-backend',
-      script: '/home/openclaw/projects/mirofish/backend/venv/bin/python',
-      args: '/home/openclaw/projects/mirofish/backend/run.py',
-      cwd: '/home/openclaw/projects/mirofish/backend',
-      env: {
-        FLASK_PORT: '5001',
-        FLASK_DEBUG: 'false',
-      },
-      autorestart: true,
-      max_restarts: 10,
-      restart_delay: 3000,
-    },
+    }
   ],
 };
